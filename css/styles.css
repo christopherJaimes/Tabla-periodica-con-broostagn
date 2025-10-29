@@ -1,0 +1,296 @@
+:root{
+  --cell-size: 86px;   /* tamaño de cada casilla (ajusta si quieres más grande/pequeña) */
+  --gap: 6px;          /* espacio entre casillas */
+  --period-col-w: 30px;/* ancho columna periodos (incluye "Periodo" vertical) */
+}
+
+/* Reset / básicos */
+* { box-sizing: border-box; }
+body {
+  font-family: "Oswald", sans-serif;
+  background-image: url(../img/fondo.jpg);
+  background-position: center;
+  margin: 20px;
+  color: black;
+  text-align: center;
+}
+h1 { margin-bottom: 16px; }
+
+
+
+.titulo-especial {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 60px;
+  position: absolute;
+  left: 40px;
+  top: 0; /* o ajusta según lo necesites */
+  font-style: normal;
+  padding-left: 0px;
+  color: white;
+      text-shadow: -4.5px -1px 0 #8B4513, 
+                  1px -1px 0 #8B4513,
+                  -4.5px 3.2px 0 #8B4513,
+                  1px  3.2px 0 #8B4513,
+
+                  -7.8px -2px 0 #FF7926, 
+                  4px -2px 0 #FF7926,
+                  -7.8px  6px 0 #FF7926,
+                  1px  6.49px 0 #FF7926;
+    }
+
+
+
+
+    .titulo-especial2 {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 60px;
+  position: absolute;
+  left: 40px;
+  top: 60px; /* o ajusta según lo necesites */
+  font-style: normal;
+  padding-left: 0px;
+  color: white;
+       text-shadow: -4.5px -1px 0 #0a6cff, 
+              1px -1px 0 #0a6cff,
+              -4.5px 3.2px 0 #0a6cff,
+              1px  3.2px 0 #0a6cff,
+
+              -7.8px -2px 0 #47b5ff, 
+              4px -2px 0 #47b5ff,
+              -7.8px  6px 0 #47b5ff,
+              1px  6.49px 0 #47b5ff;
+    }
+
+
+.tabla{
+  position:absolute;
+  margin-top: -220px;
+  margin-left: 1280px;
+}
+
+.imagen{
+  position: absolute;
+  margin-top: -105px;
+  margin-left: -320px;
+}
+/* layout principal: columna periodos + tabla */
+.table-wrapper {
+  padding-top: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* COLUMNA PERIODOS */
+.period-column{
+  width: var(--period-col-w);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.periodo-title{
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight:700;
+  margin-bottom:8px;
+  font-size:13px;
+}
+
+/* numero por cada periodo: altura igual a la casilla */
+.period-num{
+  height: 95px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  color:#222;
+}
+
+/* MAIN TABLE (derecha) */
+.main-table{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+/* header top "Grupo" (alineado sobre el primer grupo) */
+.header-top{
+  width: calc(18 * var(--cell-size) + 17 * var(--gap));
+  display:flex;
+  justify-content:flex-start; /* coloca "Grupo" sobre el primer slot */
+}
+.titulo-grupo{
+  display:inline-block;
+  width:var(--cell-size);
+  text-align:center;
+  font-weight:700;
+  margin-bottom:6px;
+  font-size:13px;
+}
+
+/* numeros de grupo: 18 casillas */
+.group-numbers{
+  display:flex;
+  gap:var(--gap);
+  margin-bottom:8px;
+}
+.group{
+  width:var(--cell-size);
+  text-align:center;
+  font-weight:700;
+  line-height:28px;
+  font-size:13px;
+}
+
+/* cada fila es un flex con 18 slots */
+.row {
+  display:flex;
+  gap:var(--gap);
+  margin-bottom:8px;
+}
+
+.series-row {
+  display:flex;
+  gap:var(--gap);
+  margin-top: 8px;
+  margin-bottom:8px;
+}
+
+.series-row2 {
+  display:flex;
+  gap:var(--gap);
+  margin-bottom:10px;
+}
+
+/* slots vacíos y slots con elementos comparten tamaño */
+.slot{
+  width:var(--cell-size);
+  height:var(--cell-size);
+}
+
+/* slot vacío visual: deja espacio */
+.slot.empty, .slot.series-empty{
+  background: transparent;
+}
+
+/* diseño interno de la casilla "tile" */
+.tile{
+  width:100%;
+  height:100%;
+  border-radius:8px;
+  border: none;
+  background: #fff;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  padding:6px 6px 8px 6px;
+  transition: transform .12s ease;
+}
+
+/* hover */
+.tile:hover{ transform: scale(1.04); }
+
+/* top-left atomic number */
+.tile .top-left{
+  position:absolute;
+  left: 3px;
+  top:1.1px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* top-right mass (puedes editar el texto) */
+.tile .top-right{
+  position:absolute;
+  right:4px;
+  text-align: right;
+  font-size: 7.5px;
+  line-height: 1.1;
+}
+
+/* symbol center */
+.tile .symbol{
+  position: absolute;
+  left: 4px;
+  margin-top: 0px;
+  font-size: 26.5px;
+  font-weight:700;
+  line-height:2;
+}
+
+/* name bottom */
+.tile .name{
+  margin-top:auto;
+  font-size:11px;
+  width:100%;
+  text-align:center;
+  font-weight:700;
+  background: transparent;
+  padding-top:6px;
+}
+
+/* ===== CLASES DE METALES (7) y NO METALES (3) =====
+   Cambia los colores aquí según prefieras. */
+.metal-alkalino { 
+  background: #FF8C00;
+  color: white; 
+}         
+
+.metal-alcalinoterreo { 
+  background: #DC143C;
+  color: white;
+}
+
+.metal-transicion { 
+  background: #6BC6FF;
+}
+
+.metal-posttransicion {/*otros metales*/
+  background: #32cd32;
+  color: white; 
+}
+
+.lantanido {
+  background: #D0E0F5; 
+}              
+
+.actinido {
+  background: #EE82EE;;
+  color: white;
+}               
+
+.metaloide {
+  background: #adec31;
+}             
+
+.no-metal, .non-metal {
+  background: #5E148F;
+  color: white;
+}
+
+.halogeno {
+  background: #74A6E8;
+  color: white;
+}               
+
+.gas-noble {
+  background: #4A55B5;
+ color: white;
+}
+
+/* pequeñas adaptaciones responsive */
+@media (max-width: 900px){
+  :root { --cell-size: 64px; --period-col-w:52px; }
+  .tile .symbol { font-size:22px; }
+}
